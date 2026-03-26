@@ -1,0 +1,177 @@
+I want to build a complete production-ready billing application for shop owners.
+
+Tech Stack:
+- Frontend: React Native (Expo preferred)
+- Backend: Node.js + Express
+- Database: MySQL with Sequelize ORM
+- Features must include clean architecture, scalability, and best practices
+
+📱 APP CONCEPT:
+This app is used by shop owners to quickly bill customers using QR codes.
+
+Each product will have a unique QR code.
+Instead of searching products manually, the shopkeeper scans products to add them to a cart.
+
+-----------------------------------
+🧩 CORE FEATURES
+-----------------------------------
+
+1. 🔐 Authentication
+- Login / Signup (JWT based)
+- Role: Admin (Shop Owner)
+- Secure APIs
+
+2. 📦 Product Management
+- Add / Edit / Delete products
+- Fields:
+  - name
+  - price
+  - barcode / QR code (auto-generate)
+  - category (optional)
+  - stock (optional)
+- Generate QR code for each product
+- Store QR code value (UUID or product ID)
+
+3. 📷 QR Code Scanner (Mobile)
+- Scan product QR using camera
+- On scan:
+  - fetch product from backend
+  - auto-add to cart
+- Handle invalid QR
+
+4. 🛒 Billing System
+- Cart system:
+  - add/remove products
+  - update quantity
+- Show:
+  - product name
+  - price
+  - quantity
+  - subtotal
+- "Complete Billing" button:
+  - calculate total
+  - save bill to database
+
+5. 🧾 Invoice System
+- Generate invoice after checkout
+- Fields:
+  - bill id
+  - date
+  - items
+  - total amount
+- Option to:
+  - view past invoices
+  - download/share invoice (PDF optional)
+
+6. 🌙 Dark Mode
+- Toggle light/dark mode
+- Persist user preference
+- Use modern UI (React Native Paper / NativeWind / Tailwind RN)
+
+7. 📊 Dashboard
+- Total sales today
+- Number of bills
+- Recent transactions
+
+-----------------------------------
+⚙️ BACKEND REQUIREMENTS
+-----------------------------------
+
+- Use Express.js with proper folder structure:
+  - controllers
+  - services
+  - models
+  - routes
+  - middlewares
+
+- Sequelize Models:
+  - User
+  - Product
+  - Bill
+  - BillItem
+
+- Relationships:
+  - Bill has many BillItems
+  - Product belongs to BillItem
+
+- APIs:
+  Auth:
+    POST /auth/login
+    POST /auth/register
+
+  Products:
+    GET /products
+    POST /products
+    PUT /products/:id
+    DELETE /products/:id
+
+  Billing:
+    POST /billing/create
+    GET /billing/history
+    GET /billing/:id
+
+- Use validation (Joi)
+- Error handling middleware
+- Logging system
+
+-----------------------------------
+📱 FRONTEND REQUIREMENTS
+-----------------------------------
+
+- Screens:
+  - Login / Signup
+  - Dashboard
+  - Product List
+  - Add Product
+  - Scanner Screen
+  - Cart Screen
+  - Invoice Screen
+
+- Use:
+  - Axios for API calls
+  - React Navigation
+  - Context API or Redux Toolkit for state
+
+- QR Scanner:
+  - Use Expo Camera or react-native-vision-camera
+
+-----------------------------------
+🎨 UI REQUIREMENTS
+-----------------------------------
+
+- Clean modern UI
+- Dark mode support
+- Smooth animations
+- Minimal clicks for billing
+- Big scan button for quick use
+
+-----------------------------------
+🚀 BONUS FEATURES (Optional)
+-----------------------------------
+
+- Offline mode (sync later)
+- Bluetooth printer support
+- GST calculation (India)
+- Multi-shop support
+- Barcode + QR both supported
+
+-----------------------------------
+📦 DELIVERABLES
+-----------------------------------
+
+- Full backend code
+- Full frontend code
+- Database schema
+- API documentation (Swagger optional)
+- Sample seed data
+
+-----------------------------------
+
+Generate complete code step-by-step starting with:
+1. Database models
+2. Backend APIs
+3. Frontend setup
+4. QR scanner integration
+5. Billing flow
+
+Make everything production-ready and scalable.
