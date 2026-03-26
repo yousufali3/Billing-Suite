@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, count } from "drizzle-orm";
 import { db, billsTable, billItemsTable, productsTable } from "@workspace/db";
 import { authMiddleware, type AuthRequest } from "../middlewares/auth";
 
@@ -122,12 +122,12 @@ router.get("/history", async (req: AuthRequest, res) => {
       .limit(limit)
       .offset(offset);
 
-    const [{ count }] = await db.select({ count: db.$count(billsTable, eq(billsTable.userId, req.userId!)) }).from(billsTable);
+    const [{ count: total }] = await db.select({ count: count() }).from(billsTable).where(eq(billsTable.userId, req.userId!));
 
     const formattedBills = await Promise.all(bills.map(formatBill));
     res.json({
       bills: formattedBills,
-      total: Number(count),
+      total: Number(total),
       page,
       limit,
     });
