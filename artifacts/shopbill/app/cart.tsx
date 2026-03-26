@@ -11,7 +11,7 @@ import {
   Alert,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { X, ShoppingCart, Minus, Plus, Trash2, Package, Camera, CheckCircle, User } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
@@ -40,7 +40,7 @@ function CartItemRow({
   return (
     <View style={[styles.itemCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={[styles.itemIcon, { backgroundColor: colors.tint + "15" }]}>
-        <Feather name="package" size={20} color={colors.tint} />
+        <Package size={20} color={colors.tint} />
       </View>
       <View style={styles.itemInfo}>
         <Text style={[styles.itemName, { color: colors.text }]} numberOfLines={1}>
@@ -58,18 +58,18 @@ function CartItemRow({
           style={({ pressed }) => [styles.qtyBtn, { backgroundColor: colors.backgroundTertiary, opacity: pressed ? 0.7 : 1 }]}
           onPress={onDecrease}
         >
-          <Feather name="minus" size={16} color={colors.text} />
+          <Minus size={16} color={colors.text} />
         </Pressable>
         <Text style={[styles.qtyText, { color: colors.text }]}>{item.quantity}</Text>
         <Pressable
           style={({ pressed }) => [styles.qtyBtn, { backgroundColor: colors.backgroundTertiary, opacity: pressed ? 0.7 : 1 }]}
           onPress={onIncrease}
         >
-          <Feather name="plus" size={16} color={colors.text} />
+          <Plus size={16} color={colors.text} />
         </Pressable>
       </View>
       <Pressable onPress={onRemove} style={styles.removeBtn}>
-        <Feather name="trash-2" size={18} color={colors.danger} />
+        <Trash2 size={18} color={colors.danger} />
       </Pressable>
     </View>
   );
@@ -77,7 +77,7 @@ function CartItemRow({
 
 export default function CartScreen() {
   const { colors } = useTheme();
-  const { items, addItem, removeItem, updateQuantity, clearCart, totalAmount, totalItems } = useCart();
+  const { items, removeItem, updateQuantity, clearCart, totalAmount, totalItems } = useCart();
   const insets = useSafeAreaInsets();
   const queryClient = useQueryClient();
   const [customerName, setCustomerName] = useState("");
@@ -111,7 +111,7 @@ export default function CartScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { paddingTop: topInset + 16 }]}>
         <Pressable onPress={() => router.back()} style={styles.closeBtn}>
-          <Feather name="x" size={22} color={colors.text} />
+          <X size={22} color={colors.text} />
         </Pressable>
         <Text style={[styles.title, { color: colors.text }]}>Cart</Text>
         {items.length > 0 && (
@@ -130,7 +130,7 @@ export default function CartScreen() {
 
       {items.length === 0 ? (
         <View style={styles.empty}>
-          <Feather name="shopping-cart" size={56} color={colors.textMuted} />
+          <ShoppingCart size={56} color={colors.textMuted} />
           <Text style={[styles.emptyTitle, { color: colors.text }]}>Cart is empty</Text>
           <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
             Scan QR codes or add products manually
@@ -139,7 +139,7 @@ export default function CartScreen() {
             style={[styles.scanBtn, { backgroundColor: colors.tint }]}
             onPress={() => { router.back(); router.push("/scanner"); }}
           >
-            <Feather name="camera" size={18} color="#fff" />
+            <Camera size={18} color="#fff" />
             <Text style={styles.scanBtnText}>Scan Products</Text>
           </Pressable>
         </View>
@@ -159,12 +159,11 @@ export default function CartScreen() {
             )}
             contentContainerStyle={[styles.list, { paddingBottom: 200 }]}
             showsVerticalScrollIndicator={false}
-            scrollEnabled={!!items.length}
           />
 
           <View style={[styles.checkout, { backgroundColor: colors.backgroundSecondary, borderTopColor: colors.border, paddingBottom: bottomInset + 16 }]}>
             <View style={[styles.customerInput, { backgroundColor: colors.backgroundTertiary, borderColor: colors.border }]}>
-              <Feather name="user" size={16} color={colors.textMuted} />
+              <User size={16} color={colors.textMuted} />
               <TextInput
                 style={[styles.customerInputText, { color: colors.text }]}
                 placeholder="Customer name (optional)"
@@ -197,7 +196,7 @@ export default function CartScreen() {
                 <ActivityIndicator color="#fff" />
               ) : (
                 <>
-                  <Feather name="check-circle" size={20} color="#fff" />
+                  <CheckCircle size={20} color="#fff" />
                   <Text style={styles.checkoutText}>Complete Billing</Text>
                 </>
               )}

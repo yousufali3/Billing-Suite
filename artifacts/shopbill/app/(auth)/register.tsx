@@ -11,7 +11,7 @@ import {
   Alert,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { ArrowLeft, ShoppingBag, User, Mail, Lock, Eye, EyeOff } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
@@ -63,12 +63,6 @@ export default function RegisterScreen() {
   const topInset = Platform.OS === "web" ? 67 : insets.top;
   const bottomInset = Platform.OS === "web" ? 34 : insets.bottom;
 
-  const fields = [
-    { label: "Your Name", placeholder: "John Doe", value: name, setter: setName, icon: "user", keyboard: "default" as const },
-    { label: "Shop Name", placeholder: "My Awesome Shop", value: shopName, setter: setShopName, icon: "shopping-bag", keyboard: "default" as const },
-    { label: "Email", placeholder: "you@example.com", value: email, setter: setEmail, icon: "mail", keyboard: "email-address" as const },
-  ];
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView
@@ -80,12 +74,12 @@ export default function RegisterScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Feather name="arrow-left" size={22} color={colors.text} />
+          <ArrowLeft size={22} color={colors.text} />
         </Pressable>
 
         <View style={styles.header}>
           <View style={[styles.logoContainer, { backgroundColor: colors.tint }]}>
-            <Feather name="shopping-bag" size={28} color="#fff" />
+            <ShoppingBag size={28} color="#fff" />
           </View>
           <Text style={[styles.title, { color: colors.text }]}>Create account</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
@@ -94,33 +88,56 @@ export default function RegisterScreen() {
         </View>
 
         <View style={styles.form}>
-          {fields.map((f) => (
-            <View key={f.label} style={styles.field}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>{f.label}</Text>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  { backgroundColor: colors.backgroundSecondary, borderColor: colors.border },
-                ]}
-              >
-                <Feather name={f.icon as keyof typeof Feather.glyphMap} size={18} color={colors.textMuted} style={styles.inputIcon} />
-                <TextInput
-                  style={[styles.input, { color: colors.text }]}
-                  placeholder={f.placeholder}
-                  placeholderTextColor={colors.textMuted}
-                  value={f.value}
-                  onChangeText={f.setter}
-                  keyboardType={f.keyboard}
-                  autoCapitalize={f.keyboard === "email-address" ? "none" : "words"}
-                />
-              </View>
+          <View style={styles.field}>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Your Name</Text>
+            <View style={[styles.inputWrapper, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
+              <User size={18} color={colors.textMuted} style={styles.inputIcon} />
+              <TextInput
+                style={[styles.input, { color: colors.text }]}
+                placeholder="John Doe"
+                placeholderTextColor={colors.textMuted}
+                value={name}
+                onChangeText={setName}
+                autoCapitalize="words"
+              />
             </View>
-          ))}
+          </View>
+
+          <View style={styles.field}>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Shop Name</Text>
+            <View style={[styles.inputWrapper, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
+              <ShoppingBag size={18} color={colors.textMuted} style={styles.inputIcon} />
+              <TextInput
+                style={[styles.input, { color: colors.text }]}
+                placeholder="My Awesome Shop"
+                placeholderTextColor={colors.textMuted}
+                value={shopName}
+                onChangeText={setShopName}
+                autoCapitalize="words"
+              />
+            </View>
+          </View>
+
+          <View style={styles.field}>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>Email</Text>
+            <View style={[styles.inputWrapper, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
+              <Mail size={18} color={colors.textMuted} style={styles.inputIcon} />
+              <TextInput
+                style={[styles.input, { color: colors.text }]}
+                placeholder="you@example.com"
+                placeholderTextColor={colors.textMuted}
+                value={email}
+                onChangeText={setEmail}
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
+            </View>
+          </View>
 
           <View style={styles.field}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>Password</Text>
             <View style={[styles.inputWrapper, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
-              <Feather name="lock" size={18} color={colors.textMuted} style={styles.inputIcon} />
+              <Lock size={18} color={colors.textMuted} style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { color: colors.text }]}
                 placeholder="Min. 6 characters"
@@ -130,7 +147,7 @@ export default function RegisterScreen() {
                 secureTextEntry={!showPassword}
               />
               <Pressable onPress={() => setShowPassword((v) => !v)} style={styles.eyeBtn}>
-                <Feather name={showPassword ? "eye-off" : "eye"} size={18} color={colors.textMuted} />
+                {showPassword ? <EyeOff size={18} color={colors.textMuted} /> : <Eye size={18} color={colors.textMuted} />}
               </Pressable>
             </View>
           </View>

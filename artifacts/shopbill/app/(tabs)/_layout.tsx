@@ -3,9 +3,9 @@ import { isLiquidGlassAvailable } from "expo-glass-effect";
 import { Tabs } from "expo-router";
 import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import { SymbolView } from "expo-symbols";
-import { Feather } from "@expo/vector-icons";
 import React from "react";
 import { Platform, StyleSheet, View } from "react-native";
+import { BarChart2, Package, FileText, Settings } from "lucide-react-native";
 
 import { useTheme } from "@/context/ThemeContext";
 
@@ -71,7 +71,7 @@ function ClassicTabLayout() {
             isIOS ? (
               <SymbolView name="chart.bar.fill" tintColor={color} size={24} />
             ) : (
-              <Feather name="bar-chart-2" size={22} color={color} />
+              <BarChart2 size={22} color={color} />
             ),
         }}
       />
@@ -83,7 +83,7 @@ function ClassicTabLayout() {
             isIOS ? (
               <SymbolView name="cube.box.fill" tintColor={color} size={24} />
             ) : (
-              <Feather name="package" size={22} color={color} />
+              <Package size={22} color={color} />
             ),
         }}
       />
@@ -95,7 +95,7 @@ function ClassicTabLayout() {
             isIOS ? (
               <SymbolView name="doc.text.fill" tintColor={color} size={24} />
             ) : (
-              <Feather name="file-text" size={22} color={color} />
+              <FileText size={22} color={color} />
             ),
         }}
       />
@@ -107,7 +107,7 @@ function ClassicTabLayout() {
             isIOS ? (
               <SymbolView name="gearshape.fill" tintColor={color} size={24} />
             ) : (
-              <Feather name="settings" size={22} color={color} />
+              <Settings size={22} color={color} />
             ),
         }}
       />

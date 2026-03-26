@@ -11,7 +11,7 @@ import {
   Alert,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { ShoppingBag, Mail, Lock, Eye, EyeOff } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
@@ -76,7 +76,7 @@ export default function LoginScreen() {
       >
         <View style={styles.header}>
           <View style={[styles.logoContainer, { backgroundColor: colors.tint }]}>
-            <Feather name="shopping-bag" size={32} color="#fff" />
+            <ShoppingBag size={32} color="#fff" />
           </View>
           <Text style={[styles.title, { color: colors.text }]}>Welcome back</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
@@ -96,7 +96,7 @@ export default function LoginScreen() {
                 },
               ]}
             >
-              <Feather name="mail" size={18} color={colors.textMuted} style={styles.inputIcon} />
+              <Mail size={18} color={colors.textMuted} style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { color: colors.text }]}
                 placeholder="you@example.com"
@@ -124,7 +124,7 @@ export default function LoginScreen() {
                 },
               ]}
             >
-              <Feather name="lock" size={18} color={colors.textMuted} style={styles.inputIcon} />
+              <Lock size={18} color={colors.textMuted} style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { color: colors.text }]}
                 placeholder="••••••"
@@ -135,7 +135,7 @@ export default function LoginScreen() {
                 autoComplete="password"
               />
               <Pressable onPress={() => setShowPassword((v) => !v)} style={styles.eyeBtn}>
-                <Feather name={showPassword ? "eye-off" : "eye"} size={18} color={colors.textMuted} />
+                {showPassword ? <EyeOff size={18} color={colors.textMuted} /> : <Eye size={18} color={colors.textMuted} />}
               </Pressable>
             </View>
             {errors.password ? (

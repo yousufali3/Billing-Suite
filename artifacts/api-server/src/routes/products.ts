@@ -95,7 +95,7 @@ router.get("/:id", async (req: AuthRequest, res) => {
 
 router.post("/", async (req: AuthRequest, res) => {
   try {
-    const { name, price, category, stock } = req.body;
+    const { name, price, category, stock, qrCode: customQrCode } = req.body;
 
     if (!name || price === undefined || price === null) {
       res.status(400).json({ message: "Name and price are required" });
@@ -107,7 +107,7 @@ router.post("/", async (req: AuthRequest, res) => {
       return;
     }
 
-    const qrCode = generateQrCode();
+    const qrCode = (customQrCode && String(customQrCode).trim()) ? String(customQrCode).trim() : generateQrCode();
     const [product] = await db.insert(productsTable).values({
       name,
       price: parseFloat(price).toFixed(2),

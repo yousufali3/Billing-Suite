@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { TrendingUp, FileText, DollarSign, CheckCircle, ShoppingCart, Camera, Receipt } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
@@ -19,24 +19,6 @@ import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useTheme } from "@/context/ThemeContext";
 import { getDashboard } from "@workspace/api-client-react";
-
-function StatCard({ label, value, icon, color, colors }: {
-  label: string;
-  value: string;
-  icon: string;
-  color: string;
-  colors: ReturnType<typeof useTheme>["colors"];
-}) {
-  return (
-    <View style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <View style={[styles.statIcon, { backgroundColor: color + "20" }]}>
-        <Feather name={icon as keyof typeof Feather.glyphMap} size={20} color={color} />
-      </View>
-      <Text style={[styles.statValue, { color: colors.text }]}>{value}</Text>
-      <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{label}</Text>
-    </View>
-  );
-}
 
 function formatCurrency(amount: number) {
   return `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -66,6 +48,13 @@ export default function DashboardScreen() {
 
   const topInset = Platform.OS === "web" ? 67 : insets.top;
 
+  const stats = data ? [
+    { label: "Today's Revenue", value: formatCurrency(data.todayRevenue), Icon: TrendingUp, color: colors.tint },
+    { label: "Bills Today", value: String(data.todayBills), Icon: FileText, color: colors.info },
+    { label: "Total Revenue", value: formatCurrency(data.totalRevenue), Icon: DollarSign, color: colors.warning },
+    { label: "Total Bills", value: String(data.totalBills), Icon: CheckCircle, color: colors.success },
+  ] : [];
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView
@@ -94,7 +83,7 @@ export default function DashboardScreen() {
             ]}
             onPress={() => router.push("/cart")}
           >
-            <Feather name="shopping-cart" size={20} color="#fff" />
+            <ShoppingCart size={20} color="#fff" />
             {totalItems > 0 && (
               <View style={styles.cartBadge}>
                 <Text style={styles.cartBadgeText}>{totalItems}</Text>
@@ -110,34 +99,15 @@ export default function DashboardScreen() {
         ) : data ? (
           <>
             <View style={styles.statsGrid}>
-              <StatCard
-                label="Today's Revenue"
-                value={formatCurrency(data.todayRevenue)}
-                icon="trending-up"
-                color={colors.tint}
-                colors={colors}
-              />
-              <StatCard
-                label="Bills Today"
-                value={String(data.todayBills)}
-                icon="file-text"
-                color={colors.info}
-                colors={colors}
-              />
-              <StatCard
-                label="Total Revenue"
-                value={formatCurrency(data.totalRevenue)}
-                icon="dollar-sign"
-                color={colors.warning}
-                colors={colors}
-              />
-              <StatCard
-                label="Total Bills"
-                value={String(data.totalBills)}
-                icon="check-circle"
-                color={colors.success}
-                colors={colors}
-              />
+              {stats.map((s) => (
+                <View key={s.label} style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                  <View style={[styles.statIcon, { backgroundColor: s.color + "20" }]}>
+                    <s.Icon size={20} color={s.color} />
+                  </View>
+                  <Text style={[styles.statValue, { color: colors.text }]}>{s.value}</Text>
+                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{s.label}</Text>
+                </View>
+              ))}
             </View>
 
             {data.topProducts.length > 0 && (
@@ -172,7 +142,7 @@ export default function DashboardScreen() {
                   >
                     <View style={styles.billLeft}>
                       <View style={[styles.billIcon, { backgroundColor: colors.tint + "20" }]}>
-                        <Feather name="receipt" size={18} color={colors.tint} />
+                        <Receipt size={18} color={colors.tint} />
                       </View>
                       <View>
                         <Text style={[styles.billNumber, { color: colors.text }]}>{bill.billNumber}</Text>
@@ -199,7 +169,7 @@ export default function DashboardScreen() {
         ]}
         onPress={handleScan}
       >
-        <Feather name="camera" size={26} color="#fff" />
+        <Camera size={26} color="#fff" />
         <Text style={styles.scanFabText}>Scan & Bill</Text>
       </Pressable>
     </View>

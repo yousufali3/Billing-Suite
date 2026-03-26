@@ -9,7 +9,7 @@ import {
   Platform,
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { ArrowLeft, ShoppingBag, CheckCircle, Home, Camera } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
 
@@ -32,7 +32,7 @@ function formatTime(dateStr: string) {
 }
 
 export default function InvoiceScreen() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -67,7 +67,7 @@ export default function InvoiceScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { paddingTop: topInset + 16 }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Feather name="arrow-left" size={22} color={colors.text} />
+          <ArrowLeft size={22} color={colors.text} />
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.text }]}>Invoice</Text>
         <View style={{ width: 36 }} />
@@ -80,14 +80,14 @@ export default function InvoiceScreen() {
         <View style={[styles.invoice, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
           <View style={[styles.invoiceHeader, { borderBottomColor: colors.border }]}>
             <View style={[styles.logo, { backgroundColor: colors.tint }]}>
-              <Feather name="shopping-bag" size={22} color="#fff" />
+              <ShoppingBag size={22} color="#fff" />
             </View>
             <View style={styles.shopInfo}>
               <Text style={[styles.shopName, { color: colors.text }]}>{user?.shopName}</Text>
               <Text style={[styles.shopOwner, { color: colors.textSecondary }]}>{user?.name}</Text>
             </View>
             <View style={[styles.paidBadge, { backgroundColor: colors.success + "20" }]}>
-              <Feather name="check-circle" size={12} color={colors.success} />
+              <CheckCircle size={12} color={colors.success} />
               <Text style={[styles.paidText, { color: colors.success }]}>PAID</Text>
             </View>
           </View>
@@ -160,7 +160,7 @@ export default function InvoiceScreen() {
           ]}
           onPress={() => router.replace("/(tabs)")}
         >
-          <Feather name="home" size={18} color="#fff" />
+          <Home size={18} color="#fff" />
           <Text style={styles.doneBtnText}>Back to Dashboard</Text>
         </Pressable>
 
@@ -171,7 +171,7 @@ export default function InvoiceScreen() {
           ]}
           onPress={() => { router.replace("/(tabs)"); setTimeout(() => router.push("/scanner"), 100); }}
         >
-          <Feather name="camera" size={18} color={colors.tint} />
+          <Camera size={18} color={colors.tint} />
           <Text style={[styles.newBillBtnText, { color: colors.tint }]}>New Bill</Text>
         </Pressable>
       </ScrollView>

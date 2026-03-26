@@ -8,10 +8,11 @@ import {
   Alert,
   Platform,
 } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import { Moon, Sun, ShoppingCart, FileText, LogOut, ChevronRight } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
+import { LucideIcon } from "lucide-react-native";
 
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -19,14 +20,14 @@ import { useTheme } from "@/context/ThemeContext";
 type ThemeMode = "light" | "dark" | "system";
 
 function SettingRow({
-  icon,
+  Icon,
   label,
   value,
   onPress,
   colors,
   danger,
 }: {
-  icon: string;
+  Icon: LucideIcon;
   label: string;
   value?: string;
   onPress: () => void;
@@ -42,15 +43,11 @@ function SettingRow({
       onPress={onPress}
     >
       <View style={[styles.rowIcon, { backgroundColor: (danger ? colors.danger : colors.tint) + "20" }]}>
-        <Feather
-          name={icon as keyof typeof Feather.glyphMap}
-          size={18}
-          color={danger ? colors.danger : colors.tint}
-        />
+        <Icon size={18} color={danger ? colors.danger : colors.tint} />
       </View>
       <Text style={[styles.rowLabel, { color: danger ? colors.danger : colors.text }]}>{label}</Text>
       {value ? <Text style={[styles.rowValue, { color: colors.textSecondary }]}>{value}</Text> : null}
-      <Feather name="chevron-right" size={16} color={colors.textMuted} />
+      <ChevronRight size={16} color={colors.textMuted} />
     </Pressable>
   );
 }
@@ -119,7 +116,7 @@ export default function SettingsScreen() {
         <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>PREFERENCES</Text>
         <View style={styles.group}>
           <SettingRow
-            icon={isDark ? "moon" : "sun"}
+            Icon={isDark ? Moon : Sun}
             label="Appearance"
             value={themeLabel}
             onPress={handleTheme}
@@ -130,13 +127,13 @@ export default function SettingsScreen() {
         <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>BILLING</Text>
         <View style={styles.group}>
           <SettingRow
-            icon="shopping-cart"
+            Icon={ShoppingCart}
             label="View Cart"
             onPress={() => router.push("/cart")}
             colors={colors}
           />
           <SettingRow
-            icon="file-text"
+            Icon={FileText}
             label="Invoice History"
             onPress={() => router.push("/(tabs)/history")}
             colors={colors}
@@ -146,7 +143,7 @@ export default function SettingsScreen() {
         <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>ACCOUNT</Text>
         <View style={styles.group}>
           <SettingRow
-            icon="log-out"
+            Icon={LogOut}
             label="Sign Out"
             onPress={handleLogout}
             colors={colors}

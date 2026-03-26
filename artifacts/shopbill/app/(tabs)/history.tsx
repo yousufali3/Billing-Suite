@@ -10,7 +10,7 @@ import {
   RefreshControl,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { Receipt, Calendar, ChevronRight, FileText } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
 
@@ -43,7 +43,7 @@ function BillItem({ item, colors }: { item: Bill; colors: ReturnType<typeof useT
     >
       <View style={styles.cardTop}>
         <View style={[styles.iconWrap, { backgroundColor: colors.tint + "20" }]}>
-          <Feather name="receipt" size={18} color={colors.tint} />
+          <Receipt size={18} color={colors.tint} />
         </View>
         <View style={styles.cardInfo}>
           <Text style={[styles.billNum, { color: colors.text }]}>{item.billNumber}</Text>
@@ -59,11 +59,11 @@ function BillItem({ item, colors }: { item: Bill; colors: ReturnType<typeof useT
         </View>
       </View>
       <View style={[styles.cardFooter, { borderTopColor: colors.borderLight }]}>
-        <Feather name="calendar" size={12} color={colors.textMuted} />
+        <Calendar size={12} color={colors.textMuted} />
         <Text style={[styles.dateText, { color: colors.textMuted }]}>
           {formatDate(item.createdAt as string)} at {formatTime(item.createdAt as string)}
         </Text>
-        <Feather name="chevron-right" size={14} color={colors.textMuted} style={styles.chevron} />
+        <ChevronRight size={14} color={colors.textMuted} style={styles.chevron} />
       </View>
     </Pressable>
   );
@@ -111,7 +111,7 @@ export default function HistoryScreen() {
           }
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Feather name="file-text" size={48} color={colors.textMuted} />
+              <FileText size={48} color={colors.textMuted} />
               <Text style={[styles.emptyTitle, { color: colors.text }]}>No invoices yet</Text>
               <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
                 Complete your first billing to see invoices here

@@ -11,7 +11,7 @@ import {
   Alert,
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { X, Grid3x3 } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
@@ -87,7 +87,7 @@ export default function EditProductScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { paddingTop: topInset + 16 }]}>
         <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Feather name="x" size={22} color={colors.text} />
+          <X size={22} color={colors.text} />
         </Pressable>
         <Text style={[styles.title, { color: colors.text }]}>Edit Product</Text>
         <Pressable
@@ -106,7 +106,7 @@ export default function EditProductScreen() {
       >
         {product && (
           <View style={[styles.qrCard, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
-            <Feather name="grid" size={16} color={colors.textMuted} />
+            <Grid3x3 size={16} color={colors.textMuted} />
             <Text style={[styles.qrCode, { color: colors.textMuted }]} numberOfLines={1}>{product.qrCode}</Text>
           </View>
         )}

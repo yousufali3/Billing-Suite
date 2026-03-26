@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
   Dimensions,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { X, ShoppingCart, ArrowRight, CameraOff } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Haptics from "expo-haptics";
@@ -95,7 +95,7 @@ export default function ScannerScreen() {
   if (!permission.granted) {
     return (
       <View style={[styles.container, styles.center, { backgroundColor: "#000", paddingTop: topInset }]}>
-        <Feather name="camera-off" size={48} color="#fff" />
+        <CameraOff size={48} color="#fff" />
         <Text style={styles.permText}>Camera permission required</Text>
         <Pressable style={[styles.permBtn, { backgroundColor: colors.tint }]} onPress={requestPermission}>
           <Text style={styles.permBtnText}>Grant Permission</Text>
@@ -124,14 +124,14 @@ export default function ScannerScreen() {
             onPress={() => router.back()}
             style={({ pressed }) => [styles.closeBtn, { opacity: pressed ? 0.7 : 1 }]}
           >
-            <Feather name="x" size={24} color="#fff" />
+            <X size={24} color="#fff" />
           </Pressable>
           <Text style={styles.scanTitle}>Scan QR Code</Text>
           <Pressable
             onPress={() => router.push("/cart")}
             style={({ pressed }) => [styles.cartBtn, { opacity: pressed ? 0.7 : 1 }]}
           >
-            <Feather name="shopping-cart" size={22} color="#fff" />
+            <ShoppingCart size={22} color="#fff" />
             {totalItems > 0 && (
               <View style={styles.cartBadge}>
                 <Text style={styles.cartBadgeText}>{totalItems}</Text>
@@ -172,9 +172,9 @@ export default function ScannerScreen() {
               ]}
               onPress={() => router.push("/cart")}
             >
-              <Feather name="shopping-cart" size={18} color="#fff" />
+              <ShoppingCart size={18} color="#fff" />
               <Text style={styles.viewCartText}>{totalItems} item{totalItems !== 1 ? "s" : ""} in cart</Text>
-              <Feather name="arrow-right" size={16} color="#fff" />
+              <ArrowRight size={16} color="#fff" />
             </Pressable>
           )}
         </View>

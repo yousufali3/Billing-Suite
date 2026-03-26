@@ -12,7 +12,7 @@ import {
   RefreshControl,
 } from "react-native";
 import { router } from "expo-router";
-import { Feather } from "@expo/vector-icons";
+import { Plus, Package, Search, X, PlusCircle, Pencil, Trash2 } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
@@ -39,21 +39,19 @@ function ProductCard({
   onEdit: (item: Product) => void;
   onDelete: (item: Product) => void;
 }) {
-  const categoryColor = colors.info;
-
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.cardLeft}>
         <View style={[styles.productIcon, { backgroundColor: colors.tint + "15" }]}>
-          <Feather name="package" size={22} color={colors.tint} />
+          <Package size={22} color={colors.tint} />
         </View>
         <View style={styles.productInfo}>
           <Text style={[styles.productName, { color: colors.text }]} numberOfLines={1}>
             {item.name}
           </Text>
           {item.category ? (
-            <View style={[styles.categoryBadge, { backgroundColor: categoryColor + "20" }]}>
-              <Text style={[styles.categoryText, { color: categoryColor }]}>{item.category}</Text>
+            <View style={[styles.categoryBadge, { backgroundColor: colors.info + "20" }]}>
+              <Text style={[styles.categoryText, { color: colors.info }]}>{item.category}</Text>
             </View>
           ) : null}
           {item.stock !== null && item.stock !== undefined ? (
@@ -70,19 +68,19 @@ function ProductCard({
             style={({ pressed }) => [styles.iconBtn, { opacity: pressed ? 0.6 : 1 }]}
             onPress={() => onAddToCart(item)}
           >
-            <Feather name="plus-circle" size={20} color={colors.tint} />
+            <PlusCircle size={20} color={colors.tint} />
           </Pressable>
           <Pressable
             style={({ pressed }) => [styles.iconBtn, { opacity: pressed ? 0.6 : 1 }]}
             onPress={() => onEdit(item)}
           >
-            <Feather name="edit-2" size={18} color={colors.textSecondary} />
+            <Pencil size={18} color={colors.textSecondary} />
           </Pressable>
           <Pressable
             style={({ pressed }) => [styles.iconBtn, { opacity: pressed ? 0.6 : 1 }]}
             onPress={() => onDelete(item)}
           >
-            <Feather name="trash-2" size={18} color={colors.danger} />
+            <Trash2 size={18} color={colors.danger} />
           </Pressable>
         </View>
       </View>
@@ -156,12 +154,12 @@ export default function ProductsScreen() {
           ]}
           onPress={() => router.push("/add-product")}
         >
-          <Feather name="plus" size={20} color="#fff" />
+          <Plus size={20} color="#fff" />
         </Pressable>
       </View>
 
       <View style={[styles.searchBar, { backgroundColor: colors.backgroundSecondary, borderColor: colors.border }]}>
-        <Feather name="search" size={16} color={colors.textMuted} />
+        <Search size={16} color={colors.textMuted} />
         <TextInput
           style={[styles.searchInput, { color: colors.text }]}
           placeholder="Search products..."
@@ -171,7 +169,7 @@ export default function ProductsScreen() {
         />
         {search ? (
           <Pressable onPress={() => setSearch("")}>
-            <Feather name="x" size={16} color={colors.textMuted} />
+            <X size={16} color={colors.textMuted} />
           </Pressable>
         ) : null}
       </View>
@@ -204,7 +202,7 @@ export default function ProductsScreen() {
           }
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Feather name="package" size={48} color={colors.textMuted} />
+              <Package size={48} color={colors.textMuted} />
               <Text style={[styles.emptyTitle, { color: colors.text }]}>No products yet</Text>
               <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
                 Add your first product to start billing
